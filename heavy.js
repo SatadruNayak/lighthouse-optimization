@@ -1,6 +1,4 @@
-// Simulates a heavy synchronous script blocking initial page render
-const start = Date.now();
-while (Date.now() - start < 400) {
-  // Artificial main-thread work
-}
-console.log("Analytics & widgets loaded.");
+// Runs asynchronously after page render without blocking the main thread
+window.addEventListener("load", () => {
+  console.log("Analytics & widgets loaded efficiently.");
+});
