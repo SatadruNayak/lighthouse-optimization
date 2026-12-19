@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Satadru's Tech Blog</title>
+  <!-- Issue 1 & 2: Render-blocking Google Fonts without preconnect or display=swap -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Issue 3: Render-blocking script in <head> -->
+  <script src="heavy.js"></script>
+  <style>
+    body { font-family: 'Montserrat', sans-serif; margin: 0; background: #f8fafc; color: #334155; }
+    header { background: #1e293b; color: white; padding: 40px 20px; text-align: center; }
+    .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+    .hero { width: 100%; height: auto; border-radius: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 30px; }
+    .card { background: white; padding: 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card img { width: 100%; height: auto; border-radius: 6px; }
+    .muted { color: #94a3b8; font-size: 14px; } /* Low contrast */
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Tech Blog</h1>
+    <p class="muted">Exploring Web Development and Cloud Security</p>
+  </header>
+
+  <main class="container">
+    <!-- Issue 4 & 5: Oversized unoptimized hero image, no width/height, no alt -->
+    <img class="hero" src="https://picsum.photos/id/180/2400/1400">
+
+    <section class="grid">
+      <div class="card">
+        <!-- Issue 6: Offscreen images without lazy loading or dimensions -->
+        <img src="https://picsum.photos/id/0/1800/1200">
+        <h2>Cloud Hosting Basics</h2>
+        <p>Understanding shared hosting, website builders, and cloud platforms.</p>
+        <a href="https://github.com/SatadruNayak">Click here</a>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/id/1/1800/1200">
+        <h2>Web Performance</h2>
+        <p>Why fast-loading pages improve user experience and security.</p>
+        <a href="https://github.com/SatadruNayak">Read more</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
