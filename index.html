@@ -1,21 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Satadru's Tech Blog covering web development, cloud hosting, and website performance optimization.">
   <title>Satadru's Tech Blog</title>
-  <!-- Issue 1 & 2: Render-blocking Google Fonts without preconnect or display=swap -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <!-- Issue 3: Render-blocking script in <head> -->
-  <script src="heavy.js"></script>
+
+  <!-- Fix: Preconnect + single trimmed font with display=swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Fix: Deferred non-blocking script -->
+  <script src="heavy.js" defer></script>
+
   <style>
-    body { font-family: 'Montserrat', sans-serif; margin: 0; background: #f8fafc; color: #334155; }
-    header { background: #1e293b; color: white; padding: 40px 20px; text-align: center; }
+    body { font-family: 'Montserrat', system-ui, sans-serif; margin: 0; background: #f8fafc; color: #1e293b; }
+    header { background: #0f172a; color: #ffffff; padding: 40px 20px; text-align: center; }
     .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-    .hero { width: 100%; height: auto; border-radius: 8px; }
+    .hero { width: 100%; height: auto; border-radius: 8px; display: block; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 30px; }
-    .card { background: white; padding: 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .card img { width: 100%; height: auto; border-radius: 6px; }
-    .muted { color: #94a3b8; font-size: 14px; } /* Low contrast */
+    .card { background: #ffffff; padding: 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .muted { color: #cbd5e1; font-size: 15px; } /* Accessible contrast on dark header */
+    a { color: #0369a1; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -25,22 +33,22 @@
   </header>
 
   <main class="container">
-    <!-- Issue 4 & 5: Oversized unoptimized hero image, no width/height, no alt -->
-    <img class="hero" src="https://picsum.photos/id/180/2400/1400">
+    <!-- Fix: Right-sized WebP, explicit dimensions, alt text, high fetch priority -->
+    <img class="hero" src="https://picsum.photos/id/180/900/525.webp" width="900" height="525" alt="Laptop and notebook on a workspace desk" fetchpriority="high">
 
     <section class="grid">
       <div class="card">
-        <!-- Issue 6: Offscreen images without lazy loading or dimensions -->
-        <img src="https://picsum.photos/id/0/1800/1200">
+        <!-- Fix: Right-sized WebP, explicit dimensions, alt text, lazy loaded -->
+        <img src="https://picsum.photos/id/0/450/300.webp" width="450" height="300" alt="Open laptop displaying code on a wooden desk" loading="lazy">
         <h2>Cloud Hosting Basics</h2>
         <p>Understanding shared hosting, website builders, and cloud platforms.</p>
-        <a href="https://github.com/SatadruNayak">Click here</a>
+        <a href="https://github.com/SatadruNayak/cloud-hosting-explained">Explore the Cloud Hosting Guide</a>
       </div>
       <div class="card">
-        <img src="https://picsum.photos/id/1/1800/1200">
+        <img src="https://picsum.photos/id/1/450/300.webp" width="450" height="300" alt="Developer typing on a laptop" loading="lazy">
         <h2>Web Performance</h2>
         <p>Why fast-loading pages improve user experience and security.</p>
-        <a href="https://github.com/SatadruNayak">Read more</a>
+        <a href="https://github.com/SatadruNayak/website-speed-audit">View the Website Speed Audit</a>
       </div>
     </section>
   </main>
